@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REALM — Coming Soon</title>
+<meta name="description" content="REALM is coming soon: portfolio view, legal health and tax planning in one dashboard for the family. Part of the Lighthouse Proptech ecosystem.">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.t-champagne{--headGrad:linear-gradient(100deg,#F7D6BA,#E3A47D 50%,#C47B55);--headShadow:rgba(227,154,98,.35);--spark:#FFF1E2;--bg:#08090B;--bg2:#17120D;--ink:#F2EDE4;--mut:rgba(242,237,228,.7);--faint:rgba(242,237,228,.42);--contour:rgba(242,237,228,.07);--route:#F2B585;--routeGlow:#E39A62;--unlit:rgba(242,237,228,.16);--nodeFill:#0B0B0C;--copper:#E8A97E;--line:rgba(242,237,228,.18);--cta:#E8A97E;--ctaInk:#0B0B0C;--field:rgba(11,11,12,.75)}
+.t-stone{--headGrad:linear-gradient(100deg,#C98552,#A85F30 50%,#7E3F1A);--headShadow:rgba(176,106,59,.18);--spark:#B06A3B;--bg:#F7F3EC;--bg2:#EFE3D2;--ink:#1F1A16;--mut:#4F4842;--faint:#6F665E;--contour:rgba(31,26,22,.09);--route:#B06A3B;--routeGlow:#E0AE88;--unlit:rgba(31,26,22,.2);--nodeFill:#FFFFFF;--copper:#97522A;--line:rgba(31,26,22,.16);--cta:#1F1A16;--ctaInk:#F7F3EC;--field:rgba(255,255,255,.9)}
+
+.scene{position:relative;min-height:max(100vh,900px);overflow:hidden;color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;background:radial-gradient(ellipse 40% 30% at 50% 6%,var(--bg2),transparent 70%),radial-gradient(ellipse 60% 40% at 50% 100%,var(--bg2),transparent 70%),var(--bg)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes fade{to{opacity:1}}
+@keyframes up{to{transform:none}}
+
+/* background route map */
+.map{position:absolute;inset:0;z-index:0}
+.map svg{width:100%;height:100%;display:block}
+.contour{fill:none;stroke:var(--contour);stroke-width:1}
+.unlit{fill:none;stroke:var(--unlit);stroke-width:1.5;stroke-dasharray:2 7}
+.glow{fill:none;stroke:var(--routeGlow);stroke-width:10;opacity:.45;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.6s cubic-bezier(.6,0,.3,1) .4s forwards}
+.route{fill:none;stroke:var(--route);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.6s cubic-bezier(.6,0,.3,1) .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.spark{fill:var(--spark);opacity:0;animation:fade .6s ease 4.1s forwards}
+.sparkGlow{fill:var(--routeGlow);opacity:0;animation:fade .6s ease 4.1s forwards}
+.node{opacity:0;animation:fade .7s ease forwards}
+.t-stone .glow{opacity:.55}
+.t-stone .node .ring{filter:drop-shadow(0 2px 4px rgba(31,26,22,.12))}
+.node .dot{fill:var(--route)}
+.node .pearl{fill:url(#pearl);stroke:var(--route);stroke-width:1.2;filter:drop-shadow(0 4px 6px rgba(31,26,22,.22))}
+.node .ico{fill:none;stroke:var(--copper);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.node:hover .pearl{stroke-width:2.4}
+.node .ring{fill:var(--nodeFill);stroke:var(--route);stroke-width:1.5}
+.node .lead{stroke:var(--faint);stroke-width:1}
+.node .num{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;fill:var(--copper)}
+.node .name{font-family:'Inter Tight',sans-serif;font-size:21px;font-weight:600;fill:var(--ink)}
+.node .role{font-family:'Inter Tight',sans-serif;font-size:14px;fill:var(--mut)}
+.n0{animation-delay:.4s}.n1{animation-delay:.95s}.n2{animation-delay:1.5s}.n3{animation-delay:2.4s}.n4{animation-delay:2.95s}.n5{animation-delay:3.45s}.n6{animation-delay:3.95s}
+.pulse{fill:none;stroke:var(--route);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-out infinite}
+.pulse.p2{animation-delay:1.4s}
+@keyframes pulse{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.summitGlow{fill:var(--routeGlow);opacity:0;animation:summit 1.4s ease 3.9s forwards}
+@keyframes summit{to{opacity:.3}}
+.summit .name{font-size:28px;font-weight:700;fill:var(--copper);letter-spacing:.16em}
+
+/* soft pool of darkness so the headline sits IN the scene */
+.scrim{position:absolute;left:50%;top:50%;width:min(1200px,96vw);height:440px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,var(--bg) 32%,transparent 70%);z-index:1;pointer-events:none}
+
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px 44px;opacity:0;animation:fade .8s ease .2s forwards}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.34em;font-size:15px}
+.navr{color:var(--faint)}
+
+/* headline */
+.copy{position:absolute;left:0;right:0;top:55%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px}
+.eyebrow{margin:0 0 18px;color:var(--copper);opacity:0;animation:fade .8s ease .5s forwards}
+.h1{margin:0;display:flex;gap:.22em;justify-content:center;flex-wrap:wrap;line-height:.88;letter-spacing:-.05em;font-size:clamp(72px,11.5vw,166px)}
+.h1 .ln{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.14em}
+.h1 .ln span{display:inline-block;transform:translateY(105%);animation:up 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+.h1 .a{font-weight:300}
+.h1 .a span{animation-delay:.55s}
+.h1 .b{font-weight:700}
+.h1 .b span{animation-delay:.72s;background:var(--headGrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:18px 0 0;max-width:560px;font-size:18px;line-height:1.55;color:var(--mut);opacity:0;animation:fade 1s ease 1.1s forwards}
+.form{display:flex;gap:6px;margin-top:26px;padding:6px;border-radius:999px;border:1px solid var(--line);background:var(--field);width:min(460px,100%);opacity:0;animation:fade 1s ease 1.3s forwards;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.form input{flex:1;min-width:0;min-height:46px;border:0;background:transparent;padding:0 18px;font:inherit;font-size:16px;color:var(--ink)}
+.form input::placeholder{color:var(--mut)}
+.form input:focus{outline:none}
+.form:focus-within{border-color:var(--route)}
+.form button{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--cta);color:var(--ctaInk);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .25s}
+.form button:hover{transform:translateY(-1px)}
+.msg{margin:10px 0 0;font-size:13px;color:var(--mut);min-height:18px}
+.ok{margin-top:26px;font-size:20px;color:var(--copper)}
+
+@media (max-width:860px){
+.nav{padding:18px 20px}
+.navr{display:none}
+.map svg text,.map .lead{display:none}
+.scrim{height:520px}
+}
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="scene t-stone">
+
+<div class="map">
+<ol class="sr">
+<li>Start: Lighthouse Proptech</li>
+<li>HRMS: people and teams</li>
+<li>Luxury Listing Platform: curated homes</li>
+<li>Custom-Made CRM: every client relationship</li>
+<li>AI Platforms: intelligence across the group</li>
+<li>Distribution CP App: the channel partner network</li>
+<li>REALM, the summit: advises the family</li>
+</ol>
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter>
+<filter id="blurBig" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="24"></feGaussianBlur></filter>
+<radialGradient id="pearl" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".45" stop-color="#EEEEF1"></stop><stop offset="1" stop-color="#B7B8BF"></stop></radialGradient>
+<linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D6BA"></stop><stop offset=".5" stop-color="#E3A47D"></stop><stop offset="1" stop-color="#C47B55"></stop></linearGradient>
+</defs>
+
+<path class="contour" d="M0 860 C 240 820, 480 885, 760 845 S 1200 805, 1440 835"></path>
+<path class="contour" d="M0 790 C 260 755, 500 820, 780 780 S 1220 740, 1440 765"></path>
+<path class="contour" d="M0 715 C 220 690, 520 745, 800 705 S 1240 670, 1440 690"></path>
+<path class="contour" d="M0 635 C 280 615, 520 665, 820 630 S 1240 600, 1440 615"></path>
+<path class="contour" d="M0 555 C 260 540, 560 585, 840 550 S 1240 520, 1440 535"></path>
+<path class="contour" d="M0 475 C 300 465, 560 500, 860 470 S 1250 440, 1440 455"></path>
+<path class="contour" d="M0 395 C 300 388, 580 420, 860 392 S 1250 365, 1440 378"></path>
+<path class="contour" d="M60 315 C 320 308, 600 340, 870 312 S 1220 292, 1390 300"></path>
+<path class="contour" d="M200 238 C 400 230, 620 260, 880 234 S 1150 220, 1260 226"></path>
+<path class="contour" d="M360 165 C 500 158, 650 180, 880 158 S 1050 150, 1110 154"></path>
+<path class="contour" d="M480 100 C 570 94, 670 110, 860 96 S 950 90, 980 92"></path>
+
+<circle class="summitGlow" cx="720" cy="66" r="100" filter="url(#blurBig)"></circle>
+
+<path id="routeD" class="unlit" d="M720 872 C 720 830, 520 822, 520 782 C 520 742, 900 762, 900 718 C 900 640, 600 560, 720 470 C 840 380, 520 330, 520 280 C 520 236, 920 252, 920 205 C 920 160, 560 178, 560 136 C 560 96, 720 104, 720 66"></path>
+<path class="glow" pathLength="1" filter="url(#blur)" d="M720 872 C 720 830, 520 822, 520 782 C 520 742, 900 762, 900 718 C 900 640, 600 560, 720 470 C 840 380, 520 330, 520 280 C 520 236, 920 252, 920 205 C 920 160, 560 178, 560 136 C 560 96, 720 104, 720 66"></path>
+<path class="route" pathLength="1" d="M720 872 C 720 830, 520 822, 520 782 C 520 742, 900 762, 900 718 C 900 640, 600 560, 720 470 C 840 380, 520 330, 520 280 C 520 236, 920 252, 920 205 C 920 160, 560 178, 560 136 C 560 96, 720 104, 720 66"></path>
+
+<circle class="sparkGlow" r="12" filter="url(#blur)"><animateMotion dur="8s" begin="4.1s" repeatCount="indefinite"><mpath href="#routeD"></mpath></animateMotion></circle>
+<circle class="spark" r="4"><animateMotion dur="8s" begin="4.1s" repeatCount="indefinite"><mpath href="#routeD"></mpath></animateMotion></circle>
+
+<g class="node n0">
+<circle class="pulse" cx="720" cy="872" r="14"></circle>
+<circle class="pulse p2" cx="720" cy="872" r="14"></circle>
+<path class="dot" d="M720 868 C 710 856, 706 848, 706 842 A14 14 0 0 1 734 842 C 734 848, 730 856, 720 868 Z"></path>
+<circle cx="720" cy="842" r="5" fill="var(--nodeFill)"></circle>
+<line class="lead" x1="744" y1="858" x2="784" y2="858"></line>
+<text class="num" x="796" y="850">START</text>
+<text class="name" x="796" y="874">Lighthouse Proptech</text>
+</g>
+
+<g class="node n1">
+<line class="lead" x1="494" y1="782" x2="440" y2="782"></line>
+<circle class="pearl" cx="520" cy="782" r="21"></circle>
+<g class="ico" transform="translate(511 773)"><circle cx="9" cy="5.5" r="3"></circle><path d="M3 16c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"></path></g>
+<text class="num" x="428" y="766" text-anchor="end">01</text>
+<text class="name" x="428" y="790" text-anchor="end">HRMS</text>
+<text class="role" x="428" y="810" text-anchor="end">People &amp; teams</text>
+</g>
+
+<g class="node n2">
+<line class="lead" x1="926" y1="718" x2="980" y2="718"></line>
+<circle class="pearl" cx="900" cy="718" r="21"></circle>
+<g class="ico" transform="translate(891 709)"><rect x="3" y="3" width="12" height="9" rx="1"></rect><path d="M1 15h16"></path><circle cx="9" cy="7.5" r="2.6"></circle><path d="M6.4 7.5h5.2"></path></g>
+<text class="num" x="992" y="702">02</text>
+<text class="name" x="992" y="726">Luxury Listing Platform</text>
+<text class="role" x="992" y="746">Curated homes</text>
+</g>
+
+<g class="node n3">
+<line class="lead" x1="494" y1="280" x2="440" y2="280"></line>
+<circle class="pearl" cx="520" cy="280" r="21"></circle>
+<g class="ico" transform="translate(511 271)"><rect x="1.5" y="3" width="15" height="12" rx="1.5"></rect><path d="M1.5 6.5h15"></path><path d="M4.5 9.5h5M4.5 12h8"></path></g>
+<text class="num" x="428" y="264" text-anchor="end">03</text>
+<text class="name" x="428" y="288" text-anchor="end">Custom-Made CRM</text>
+<text class="role" x="428" y="308" text-anchor="end">Every client relationship</text>
+</g>
+
+<g class="node n4">
+<line class="lead" x1="946" y1="205" x2="1000" y2="205"></line>
+<circle class="pearl" cx="920" cy="205" r="21"></circle>
+<g class="ico" transform="translate(911 196)"><rect x="5" y="5" width="8" height="8" rx="1.5"></rect><path d="M9 1.5v3M9 13.5v3M1.5 9h3M13.5 9h3M7.5 9h3"></path></g>
+<text class="num" x="1012" y="189">04</text>
+<text class="name" x="1012" y="213">AI Platforms</text>
+<text class="role" x="1012" y="233">Intelligence across the group</text>
+</g>
+
+<g class="node n5">
+<line class="lead" x1="534" y1="136" x2="480" y2="136"></line>
+<circle class="pearl" cx="560" cy="136" r="21"></circle>
+<g class="ico" transform="translate(551 127)"><circle cx="5.5" cy="6" r="2.2"></circle><circle cx="12.5" cy="6" r="2.2"></circle><path d="M1.5 15c.6-2.6 2-4 4-4s3.4 1.4 4 4M8.5 15c.6-2.6 2-4 4-4s3.4 1.4 4 4"></path></g>
+<text class="num" x="468" y="120" text-anchor="end">05</text>
+<text class="name" x="468" y="144" text-anchor="end">Distribution CP App</text>
+<text class="role" x="468" y="164" text-anchor="end">Channel partner network</text>
+</g>
+
+<g class="node summit n6">
+<circle class="pulse" cx="720" cy="66" r="32"></circle>
+<circle class="pulse p2" cx="720" cy="66" r="32"></circle>
+<circle class="ring" cx="720" cy="66" r="32" style="stroke-width: 2"></circle>
+<g transform="translate(700 47) scale(.34)"><path fill="url(#cu)" d="M8 64 A52 52 0 0 1 112 64 L97 64 A37 37 0 0 0 23 64 Z"></path><path fill="url(#cu)" d="M22 110 L55 36 L65 36 L98 110 L83 110 L60 58 L37 110 Z"></path></g>
+<line class="lead" x1="760" y1="66" x2="810" y2="66"></line>
+<text class="num" x="822" y="48">06 · THE SUMMIT</text>
+<text class="name" x="822" y="78">REALM</text>
+<text class="role" x="822" y="98">Advises the family</text>
+</g>
+</svg>
+</div>
+
+<div class="scrim"></div>
+
+<header class="nav">
+<a class="brand" href="#">
+<svg width="28" height="26" viewBox="0 0 120 112" aria-hidden="true"><path fill="url(#cu)" d="M8 64 A52 52 0 0 1 112 64 L97 64 A37 37 0 0 0 23 64 Z"></path><path fill="url(#cu)" d="M22 110 L55 36 L65 36 L98 110 L83 110 L60 58 L37 110 Z"></path></svg>
+REALM
+</a>
+<span class="navr mono">Lighthouse Proptech ecosystem</span>
+</header>
+
+<main class="copy">
+<h1 class="h1"><span class="ln a"><span>Coming</span></span><span class="ln b"><span>Soon.</span></span></h1>
+<p class="lede">Portfolio view, legal health and tax planning, in one dashboard for the family. The summit of the Lighthouse Proptech ecosystem.</p>
+
+<form class="form" id="notifyForm" novalidate="">
+<label for="realm-email" class="sr">Email address</label>
+<input id="realm-email" type="email" placeholder="Your email" autocomplete="email">
+<button type="submit">Notify me</button>
+</form>
+<p class="msg" id="msg" role="status">One note when we open. Nothing else.</p>
+
+
+<p class="ok" id="ok" role="status" hidden>You’re on the list. We’ll write when we open.</p>
+
+</main>
+
+</div>
+<script>
+(function(){
+  var f=document.getElementById('notifyForm'),m=document.getElementById('msg'),ok=document.getElementById('ok');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=f.querySelector('input').value.trim();
+    if(/^\S+@\S+\.\S+$/.test(v)){f.hidden=true;m.hidden=true;ok.hidden=false;}
+    else{m.textContent='Please enter a valid email address.';}
+  });
+})();
+</script>
+</body>
+</html>
