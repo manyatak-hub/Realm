@@ -1,10 +1,10 @@
 import { ARCH, CARET, LOGO_VIEWBOX } from '../lib/logo';
 
-// The opening screen: the arch settles down from above, the caret rises to meet it,
+// The opening screen: the arch swings down like a visor, the caret turns round to meet it,
 // and one pass of light crosses the finished logo before the screen lifts away.
 //
-// The two pieces only slide and fade. Nothing tilts in 3D and nothing is enlarged,
-// which is what keeps this free of cracks and stutter on any screen.
+// The 3D is kept small on purpose: each piece stays at the logo's normal size and only ever
+// moves away from the viewer (see the notes in globals.css). That is what keeps it free of cracks.
 export default function Intro() {
   return (
     <>
