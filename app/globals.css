@@ -243,13 +243,16 @@ body {
 
 /* ==========================================================================
    Opening screen
-   The arch settles down from above and the caret rises to meet it, then one
-   pass of light crosses the finished logo.
+   The arch swings down into place like a visor and the caret turns round to
+   meet it, both in 3D, then one pass of light crosses the finished logo.
 
-   This is deliberately flat: the pieces only slide and fade. There is no 3D
-   tilt, no perspective and nothing is ever enlarged. Browsers draw big tilted
-   layers in separate strips, and the joins between those strips can show as
-   hairline cracks; small pieces that only slide cannot crack.
+   Three rules keep this free of cracks. Browsers draw big tilted layers in
+   separate strips, and the joins between strips can show as hairlines, so:
+     1. each piece stays at the logo's normal size and is never enlarged, so
+        it fits inside a single strip;
+     2. the pieces only ever move away from the viewer, never towards;
+     3. the two pieces do not share one 3D space, so they cannot slice into
+        each other where they cross.
 
    Nothing starts until Motion.jsx adds "play" to <html>, once the page has
    finished loading, so loading work cannot make the first second stutter.
@@ -270,19 +273,19 @@ html:not(.play) *, html:not(.play) *::before, html:not(.play) *::after { animati
 }
 @keyframes introRay { from { transform: translateX(0) skewX(-20deg); } to { transform: translateX(445%) skewX(-20deg); } }
 
-.logo-intro { position: relative; width: var(--mw); aspect-ratio: 424/352; }
+.logo-intro { position: relative; width: var(--mw); aspect-ratio: 424/352; perspective: 900px; }
 .logo-intro svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.shd { fill: rgba(120,82,40,.3); filter: blur(13px); transform: translateY(18px); opacity: 0; animation: fade .6s ease-out 1.2s forwards; }
+.shd { fill: rgba(120,82,40,.3); filter: blur(13px); transform: translateY(18px); opacity: 0; animation: fade .6s ease-out 1.5s forwards; }
 
 /* the two pieces of the logo */
 .lp { fill: var(--logo); will-change: transform, opacity; }
-.lp-arch { animation: archIn 1s cubic-bezier(.2, .8, .2, 1) .15s both; }
-.lp-caret { animation: caretIn 1s cubic-bezier(.2, .8, .2, 1) .4s both; }
-@keyframes archIn { from { opacity: 0; transform: translateY(-30%); } }
-@keyframes caretIn { from { opacity: 0; transform: translateY(36%); } }
+.lp-arch { animation: archIn 1.35s cubic-bezier(.2, .8, .2, 1) .15s both; }
+.lp-caret { animation: caretIn 1.35s cubic-bezier(.2, .8, .2, 1) .4s both; }
+@keyframes archIn { 0% { opacity: 0; transform: translate3d(0, -52%, -160px) rotateX(-82deg) rotateZ(14deg); } 22% { opacity: 1; } 100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg); } }
+@keyframes caretIn { 0% { opacity: 0; transform: translate3d(22%, 44%, -220px) rotateY(105deg) rotateX(24deg); } 22% { opacity: 1; } 100% { transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg); } }
 
 /* one pass of light across the finished logo */
-.mk .sw { animation: mkSweep .8s ease-in-out 1.5s both; }
+.mk .sw { animation: mkSweep .8s ease-in-out 1.85s both; }
 @keyframes mkSweep { from { transform: translateX(0); } to { transform: translateX(860px); } }
 
 /* ==========================================================================
