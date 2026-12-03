@@ -270,6 +270,9 @@ body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-
 .tk svg path{fill:#A3142B}
 .bg::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:34%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg);animation:bgSweep 8s ease-in-out calc(var(--d) + 1s) infinite backwards}
 @keyframes bgSweep{0%{transform:translateX(0) skewX(-20deg)}55%,100%{transform:translateX(560%) skewX(-20deg)}}
+/* the same ray of light crosses the opening logo screen, behind the logo */
+.c-a::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:34%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));transform:skewX(-20deg);will-change:transform;animation:introRay 3.500s cubic-bezier(.4,.1,.6,.9) .3s both}
+@keyframes introRay{from{transform:translateX(0) skewX(-20deg)}to{transform:translateX(445%) skewX(-20deg)}}
 .kk,.kk tspan{fill:url(#kg)}
 .mobile .cap span{background:linear-gradient(100deg,#3E2213 0%,#4E2C19 36%,#7C4A2E 50%,#4E2C19 64%,#3E2213 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mobile .cap b{color:transparent}
