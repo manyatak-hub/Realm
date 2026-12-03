@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
         {children}
         {/* Without JavaScript nothing can call "play", so let the page run and show the finished headline. */}
         <noscript>
-          <style>{`html *, html *::before, html *::after { animation-play-state: running !important; } .cam { visibility: visible !important; } .hl .hfull { visibility: visible !important; }`}</style>
+          <style>{`html *, html *::before, html *::after { animation-play-state: running !important; } .hl .hfull { visibility: visible !important; }`}</style>
         </noscript>
       </body>
     </html>
