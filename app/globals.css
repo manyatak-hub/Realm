@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Realm — Coming Soon
+   Everything that moves animates only `transform` and `opacity` wherever possible,
+   so the browser can hand the work to the graphics card.
+   ========================================================================== */
+
+/* Inter, served from this project (no request to Google while the intro plays). */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  /* latin-ext: carries the rupee sign */
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* colours */
+  --bg: #D5DAE0;
+  --surface: #FFFFFF;
+  --ink: #12284A;            /* navy: text in and around the phone */
+  --navy: #1F3F7A;
+  --muted: #42536E;
+  --line: rgba(18, 40, 74, .13);
+  --hair: rgba(20, 21, 24, .08);
+  --good: #2F7A57;
+  --logo: #C48867;           /* the copper of the Realm mark */
+  --ticker: #A3142B;         /* red of the bottom strip */
+
+  /* motion */
+  --out: cubic-bezier(.2, .8, .2, 1);
+  --pop: cubic-bezier(.34, 1.4, .64, 1);
+  --d: 4.45s;                /* when the opening screen has lifted and the page may start */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- the page behind the opening screen ---------- */
+.viewport { position: fixed; inset: 0; overflow: hidden; animation: held 3.9s linear; }
+@keyframes held { from, to { visibility: hidden; } }
+
+/* ---------- background ---------- */
+.bg {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #C3CAD2 0%, #D5DAE0 34%, #E6E9EC 62%, #F1F1F0 84%, #F4F1EC 100%);
+}
+/* a slow ray of light crossing the page */
+.bg::before {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: -45%; width: 34%;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0));
+  transform: skewX(-20deg); will-change: transform;
+  animation: bgSweep 8s ease-in-out calc(var(--d) + 1s) infinite backwards;
+}
+@keyframes bgSweep { 0% { transform: translateX(0) skewX(-20deg); } 55%, 100% { transform: translateX(560%) skewX(-20deg); } }
+
+/* two soft lights, one blue and one pink, drifting */
+.glow { position: absolute; border-radius: 50%; will-change: transform; }
+.g1 { left: -22vmax; top: -30vmax; width: 72vmax; height: 72vmax; background: radial-gradient(circle, rgba(120,180,255,.5), rgba(120,180,255,0) 62%); animation: drift1 13s ease-in-out infinite alternate; }
+.g2 { right: -24vmax; bottom: -36vmax; width: 78vmax; height: 78vmax; background: radial-gradient(circle, rgba(255,170,205,.5), rgba(255,170,205,0) 62%); animation: drift2 16s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(26vmax, 10vmax); } }
+@keyframes drift2 { to { transform: translate(-28vmax, -12vmax); } }
+
+.grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(20,21,24,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(20,21,24,.035) 1px, transparent 1px);
+  background-size: 84px 84px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 62% 42%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 62% 42%, #000, transparent 75%);
+}
+
+/* the faint logo standing in depth behind the phone.
+   It is one flat drawing (see Background.jsx). Turning five window-sized 3D layers on every frame was the
+   single most expensive thing on the old page, so the depth is drawn in instead of animated. */
+.amb { position: absolute; left: 57.3%; top: 46%; width: 104vh; aspect-ratio: 424/352; overflow: visible; transform: translate(-50%, -50%); opacity: .42; fill: rgba(197,155,39,.05); stroke: rgba(31,63,122,.34); stroke-width: .8; animation: fade 2s ease-out calc(var(--d) + .2s) backwards; }
+
+/* ---------- headline: "Coming Soon" behind the skyline ----------
+   Positions are in skyline units: the photo is 2400 units wide and covers 104% of the window. */
+.hl { position: absolute; inset: 0; --un: calc(104vw / 2400); }
+.hl-defs { position: absolute; }
+.hw-box {
+  position: absolute;
+  left: calc(-2vw + var(--ox) * var(--un));
+  bottom: calc(46px + (290 - var(--oy)) * var(--un));
+  width: calc(var(--ww) * var(--un));
+  height: calc(310 * var(--un));
+}
+.hw { font-family: var(--font); font-size: 288px; font-weight: 600; letter-spacing: -.045em; fill: url(#hv); }
+
+/* the glow: a blurred copy of the word, drawn once. Only its opacity moves, so it costs almost nothing. */
+.hglow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; filter: blur(calc(16 * var(--un))); transition: opacity 1.2s ease-out; }
+.hglow .hw { fill: #FFFFFF; stroke: #FFFFFF; stroke-width: 14; }
+.hl.done .hglow { opacity: .6; animation: glow 4.5s ease-in-out 1.2s infinite alternate; }
+@keyframes glow { from { opacity: .6; } to { opacity: .9; } }
+
+/* the line above the headline */
+.kicker { position: absolute; left: calc(14 * var(--un)); bottom: calc(100% - 2 * var(--un)); margin: 0; max-width: calc(1010 * var(--un)); line-height: 1.7; font-size: max(11px, calc(21 * var(--un))); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #5A2E15; opacity: 0; transform: translateY(8px); transition: opacity .7s ease-out .2s, transform .7s var(--out) .2s; }
+.kicker span { white-space: nowrap; }
+.kicker i { font-style: normal; color: var(--logo); margin: 0 .35em; }
+.hl.done .kicker { opacity: 1; transform: none; }
+
+/* the blocks: each is its own layer and only ever moves or fades */
+.bk {
+  position: absolute; overflow: hidden; will-change: transform, opacity;
+  left: calc(var(--bx) * var(--un)); top: calc(var(--by) * var(--un));
+  width: calc(var(--bw) * var(--un)); height: calc(var(--bh) * var(--un));
+}
+.hl.pre .bks, .hl.done .bks { visibility: hidden; }
+.hl.in .bk { animation: bkIn 1s cubic-bezier(.2, .85, .25, 1.06) var(--t) backwards; }
+@keyframes bkIn {
+  0% { opacity: 0; transform: translate(calc(var(--dx) * var(--un)), calc(var(--dy) * var(--un))); }
+  35% { opacity: 1; }
+}
+
+/* the solid word that takes over, with a highlight passing across it */
+.hfull { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; visibility: hidden; }
+.hl.done .hfull { visibility: visible; }
+.hl.done .shn { animation: shn 6.5s ease-in-out .5s infinite backwards; }
+@keyframes shn { 0% { transform: translateX(0); } 48%, 100% { transform: translateX(3500px); } }
+
+/* ---------- skyline photo ---------- */
+.city {
+  position: absolute; left: -2%; bottom: calc(46px - .17vw); width: 104%; height: auto;
+  translate: calc(var(--mx, 0) * -18px) 0; transition: translate .6s ease-out;
+  animation: cityIn 1.6s var(--out) calc(var(--d) + .1s) backwards;
+}
+@keyframes cityIn { from { opacity: 0; transform: translateY(70px); } }
+
+.dust { position: absolute; inset: 0; }
+.dust i { position: absolute; bottom: 8vh; border-radius: 50%; background: radial-gradient(circle, rgba(197,155,39,.75), rgba(197,155,39,0) 70%); will-change: transform, opacity; animation: floatUp var(--t) linear var(--w) infinite; }
+@keyframes floatUp { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .8; } 80% { opacity: .4; } 100% { transform: translate(var(--x), -74vh); opacity: 0; } }
+.vig { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(236,236,233,.94) 46px, rgba(236,236,233,.5) 8vh, rgba(236,236,233,0) 15vh); }
+
+/* ---------- ticker along the bottom edge ---------- */
+.ticker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; height: 46px; display: flex; align-items: center; overflow: hidden; background: rgba(248,247,244,.94); border-top: 1px solid var(--hair); animation: fade .9s ease-out calc(var(--d) + 1.4s) backwards; }
+.tk { display: flex; flex: none; will-change: transform; animation: tick 70s linear infinite; }
+.tk span { display: flex; align-items: center; gap: 30px; padding-right: 30px; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--ticker); white-space: nowrap; }
+.tk svg { fill: var(--ticker); }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- the stage: a 1440 x 900 canvas that Motion.jsx scales to fit the window ---------- */
+.stage { position: absolute; left: 50%; top: calc(50% - 23px); width: 1440px; height: 900px; transform: translate(-50%, -50%); }
+
+/* ---------- logo lockup ---------- */
+.brand { position: absolute; left: var(--lx, 80px); top: var(--ty, 44px); display: inline-flex; flex-direction: column; gap: 7px; animation: fade .5s ease-out calc(var(--d) + .1s) backwards; }
+.bl { display: flex; align-items: center; gap: 10px; }
+.brand b { display: block; font-size: 38px; font-weight: 600; letter-spacing: .005em; line-height: 1; color: #141414; }
+.brand small { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .148em; margin-right: -.148em; text-transform: uppercase; white-space: nowrap; color: #141414; }
+
+/* ---------- the scene: properties -> phone -> features ---------- */
+.scenebox { position: absolute; left: calc(370px + var(--gx, 108px)); top: 0; width: 700px; height: 700px; transform: scale(var(--q, 1)); transform-origin: 50% 45%; }
+.scene { position: absolute; left: 0; top: 0; width: 700px; height: 700px; }
+.halo { position: absolute; left: 20px; top: 19px; width: 660px; height: 660px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.78), rgba(255,255,255,0) 68%); animation: fade 1s ease-out calc(var(--d) + .3s) backwards; }
+.floor { position: absolute; left: 170px; top: 632px; width: 360px; height: 52px; border-radius: 50%; background: radial-gradient(ellipse, rgba(20,26,36,.3), rgba(20,26,36,0) 68%); z-index: 1; animation: fade .8s ease-out calc(var(--d) + .7s) backwards; }
+.lt, .lc { position: absolute; inset: 0; pointer-events: none; transition: transform .5s ease-out; }
+.lt { z-index: 3; transform: translate(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -12px)); }
+.lc { z-index: 4; transform: translate(calc(var(--mx, 0) * -28px), calc(var(--my, 0) * -20px)); }
+.links { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scaleY(var(--k, 1)); transition: opacity .5s ease-out .5s; animation: fade .6s ease-out calc(var(--d) + 1.7s) backwards; }
+.links path { fill: none; stroke: rgba(31,63,122,.5); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1.5 9; }
+.p1 .links { opacity: 0; transition: opacity .2s ease-in; }
+.reset .links { opacity: 0; transition: none; }
+.ripple { position: absolute; left: 200px; top: 199px; width: 300px; height: 300px; border-radius: 50%; border: 2px solid var(--navy); opacity: 0; pointer-events: none; }
+.p1 .ripple { animation: ripple .9s ease-out .6s; }
+@keyframes ripple { from { opacity: .55; transform: scale(.7); } to { opacity: 0; transform: scale(2); } }
+
+/* phone */
+.dv { position: absolute; left: 204px; top: 50px; width: 292px; height: 598px; z-index: 2; perspective: 1400px; animation: deviceIn .6s var(--out) calc(var(--d) + .45s) backwards; }
+@keyframes deviceIn { from { opacity: 0; transform: translateY(60px) scale(.96); } to { opacity: 1; transform: none; } }
+.tilt { width: 100%; height: 100%; transform: rotateY(calc(-11deg + var(--mx, 0) * 7deg)) rotateX(calc(5deg + var(--my, 0) * -5deg)); transition: transform .6s var(--out); }
+/* once the portfolio has filled in, the phone faces straight on so its text is as sharp as possible */
+.p1 .tilt { transform: none; }
+.device { width: 100%; height: 100%; padding: 9px; border-radius: 46px; background: linear-gradient(150deg, #24447F 0%, #0C1933 46%, #1B3466 100%); box-shadow: 0 0 0 1.5px #3B5688 inset, 0 50px 80px -30px rgba(20,26,36,.5), 0 18px 30px -18px rgba(20,26,36,.35); }
+.p1 .device { animation: bump .5s var(--out) .6s; }
+@keyframes bump { 40% { transform: scale(1.035); } }
+.display { position: relative; width: 100%; height: 100%; border-radius: 38px; background: #FFFFFF; overflow: hidden; padding: 50px 18px 0; color: var(--ink); }
+.notch { position: absolute; top: 10px; left: 50%; width: 74px; height: 20px; margin-left: -37px; border-radius: 12px; background: #0F1F3D; }
+.st { font-size: 15px; font-weight: 600; color: var(--muted); }
+.val { margin-top: 3px; font-size: 47px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05; opacity: .28; transition: opacity .3s ease-out; background: linear-gradient(100deg, #0E2244 0%, #2F5FA6 50%, #0E2244 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cagr { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 5px 11px; border-radius: 999px; background: #DDF1E6; font-size: 13px; font-weight: 700; color: #1F6A47; opacity: 0; transform: translateY(6px); transition: opacity .3s ease-out, transform .3s ease-out; }
+.donut { display: block; width: 204px; height: 204px; margin: 26px auto 0; }
+.donut .ring { fill: none; stroke: rgba(18,40,74,.1); stroke-width: 18; }
+.donut .sg { fill: none; stroke-width: 18; stroke-dasharray: 0 100; transition: stroke-dasharray .35s ease-in; }
+.s-a { stroke: url(#dg1); } .s-b { stroke: url(#dg2); } .s-c { stroke: url(#dg3); } .s-d { stroke: url(#dg4); }
+.donut text { font-family: var(--font); fill: var(--muted); font-size: 10.5px; font-weight: 600; text-anchor: middle; opacity: 0; transition: opacity .3s ease-out; }
+.donut .big { fill: var(--ink); font-size: 23px; font-weight: 700; }
+.lg { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 10px; margin-top: 26px; opacity: .25; transition: opacity .3s ease-out; }
+.lg span { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.lg i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+/* filled state */
+.p1 .val { opacity: 1; transition-delay: .6s; }
+.p1 .cagr { opacity: 1; transform: none; transition-delay: 1.3s; }
+.p1 .sg { transition: stroke-dasharray .8s var(--out); }
+.p1 .s-a { stroke-dasharray: 40 100; transition-delay: .7s; }
+.p1 .s-b { stroke-dasharray: 30 100; transition-delay: .82s; }
+.p1 .s-c { stroke-dasharray: 18 100; transition-delay: .94s; }
+.p1 .s-d { stroke-dasharray: 12 100; transition-delay: 1.06s; }
+.p1 .donut text { opacity: 1; transition-delay: 1.1s; }
+.p1 .lg { opacity: 1; transition-delay: 1s; }
+.tabs { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; justify-content: space-around; padding: 11px 4px; border-radius: 18px; background: #F4F6FA; border: 1px solid var(--line); color: #8A96AB; }
+.tabs .act { color: var(--navy); }
+
+/* scattered properties */
+.tile { position: absolute; width: 92px; height: 92px; transition: transform .5s var(--pop), opacity .3s ease-out; animation: popIn .5s var(--pop) backwards; animation-delay: calc(var(--d) + 1.1s + var(--i) * 90ms); }
+@keyframes popIn { from { opacity: 0; transform: scale(.5); } }
+.tf { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; width: 100%; height: 100%; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(20,26,36,.05), 0 18px 32px -20px rgba(20,26,36,.45); color: var(--navy); font-size: 11.5px; font-weight: 700; will-change: transform; animation: floatY 6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); }
+.tf span { color: var(--ink); }
+@keyframes floatY { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
+.t1 { left: 40px; top: calc(40px * var(--k, 1)); --tx: 264px; --ty: calc(303px - 40px * var(--k, 1)); --i: 0; }
+.t2 { left: 0; top: calc(178px * var(--k, 1)); --tx: 304px; --ty: calc(303px - 178px * var(--k, 1)); --i: 1; }
+.t3 { left: 64px; top: calc(306px * var(--k, 1)); --tx: 240px; --ty: calc(303px - 306px * var(--k, 1)); --i: 2; }
+.t4 { left: 562px; top: calc(100px * var(--k, 1)); --tx: -258px; --ty: calc(303px - 100px * var(--k, 1)); --i: 3; }
+.t5 { left: 600px; top: calc(262px * var(--k, 1)); --tx: -296px; --ty: calc(303px - 262px * var(--k, 1)); --i: 4; }
+.p1 .tile { transform: translate(var(--tx), var(--ty)) scale(.2); opacity: 0; transition: transform .6s cubic-bezier(.6, 0, .85, .35), opacity .2s ease-in; transition-delay: calc(var(--i) * 70ms), calc(var(--i) * 70ms + .42s); }
+.reset .tile { transition: none; transform: scale(.5); opacity: 0; }
+
+/* what comes back out */
+.chip { position: absolute; opacity: 0; transform: translateX(var(--fx)) scale(.5); transition: opacity .2s ease-in, transform .2s ease-in; }
+.cf { display: flex; align-items: center; gap: 11px; padding: 8px 20px 8px 8px; border-radius: 999px; background: var(--surface); border: 1px solid rgba(31,63,122,.35); box-shadow: 0 1px 2px rgba(20,26,36,.05), 0 20px 36px -20px rgba(20,26,36,.55); font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); white-space: nowrap; will-change: transform; animation: floatY 7s ease-in-out infinite alternate; }
+.cf i { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(140deg, #4C7EC6, #12284A); color: #FFFFFF; }
+.c1 { right: 478px; top: calc(170px * var(--k, 1)); --fx: 110px; }
+.c2 { left: 478px; top: calc(278px * var(--k, 1)); --fx: -110px; }
+.c3 { right: 478px; top: calc(368px * var(--k, 1)); --fx: 110px; }
+.c2 .cf { animation-duration: 8s; } .c3 .cf { animation-duration: 9s; }
+.p2 .chip { opacity: 1; transform: none; transition: opacity .3s ease-out, transform .5s var(--pop); }
+.p2 .c2 { transition-delay: .15s; } .p2 .c3 { transition-delay: .3s; }
+
+/* ==========================================================================
+   Opening screen
+   Four flat layers (the arch and the caret, each with a darker back) move in 3D
+   while the camera swings round. Only transforms and opacity change, and the
+   layers stay modest in size, so this plays evenly even on a slow computer.
+
+   Nothing starts until Motion.jsx adds "play" to <html>, once the page has
+   finished loading. That keeps the loading work from making the first second stutter.
+   ========================================================================== */
+html:not(.play) *, html:not(.play) *::before, html:not(.play) *::after { animation-play-state: paused !important; }
+html:not(.play) .cam { visibility: hidden; }
+
+.cover { position: fixed; inset: 0; z-index: 50; pointer-events: none; will-change: transform; animation: lift .65s cubic-bezier(.7, 0, .2, 1) forwards; }
+.c-a { display: flex; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(circle at 50% 46%, #EDEFF1 0%, #DCE0E4 55%, #C9CFD6 100%); animation-delay: 4.1s; --mw: clamp(130px, 24vw, 250px); }
+.c-b { z-index: 49; background: #EEF0F1; animation-delay: 4.23s; }
+@keyframes lift { to { transform: translateY(-101%); } }
+
+/* the ray of light crossing behind the logo */
+.c-a::before {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: -45%; width: 34%;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0));
+  transform: skewX(-20deg); will-change: transform;
+  animation: introRay 3.5s cubic-bezier(.4, .1, .6, .9) .3s both;
+}
+@keyframes introRay { from { transform: translateX(0) skewX(-20deg); } to { transform: translateX(445%) skewX(-20deg); } }
+
+.logo3d { position: relative; width: var(--mw); aspect-ratio: 424/352; }
+.shd { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: rgba(120,82,40,.3); filter: blur(13px); transform: translateY(18px); opacity: 0; animation: fade .5s ease-out 2.75s forwards; }
+
+/* the finished, flat logo: shown once the camera lands */
+.mk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mk .fl { opacity: 0; animation: fade .25s ease-out 2.95s forwards; }
+.mk .sw { animation: mkSweep .75s ease-in-out 3.15s both; }
+@keyframes mkSweep { from { transform: translateX(0); } to { transform: translateX(860px); } }
+
+/* the camera: starts close, arcs round the logo and lands dead-centre */
+.cam { position: absolute; inset: 0; perspective: 1000px; animation: mkOut .2s ease-in 3.05s forwards; }
+@keyframes mkOut { to { opacity: 0; } }
+/* The rig is deliberately NOT a shared 3D space (no preserve-3d). When the arch and the caret tilt through each
+   other inside one 3D space, the browser has to slice them where they cross, and those slices show as hairline
+   cracks. Here each piece is drawn in depth onto the rig's own flat sheet, and the sheet is what the camera turns. */
+.rig { position: absolute; left: calc(var(--mw) * -.75); top: calc(var(--mw) * -.6226); width: calc(var(--mw) * 2.5); aspect-ratio: 424/352; perspective: 1400px; transform: scale(.4); will-change: transform; animation: camera 3s both; }
+@keyframes camera {
+  0%   { transform: translate3d(-32%, 36%, 0) scale(1.9) rotateX(52deg) rotateY(-58deg) rotateZ(-24deg); animation-timing-function: cubic-bezier(.45, 0, .75, .75); }
+  34%  { transform: translate3d(8%, 3%, 0) scale(1.05) rotateX(-20deg) rotateY(50deg) rotateZ(10deg); animation-timing-function: linear; }
+  64%  { transform: translate3d(-3%, -2%, 0) scale(.6) rotateX(12deg) rotateY(-26deg) rotateZ(-3deg); animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  100% { transform: translate3d(0, 0, 0) scale(.4) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+}
+.pc { position: absolute; inset: 0; will-change: transform, opacity; animation: 2.3s cubic-bezier(.25, .7, .2, 1) both; }
+.pc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pc-face { fill: var(--logo); }
+.pc-back { fill: #9A6549; transform: translate(2.2%, 2.6%); }   /* a sliver of darker edge, for thickness */
+.pc-a { animation-name: asmA; }
+.pc-c { animation-name: asmC; animation-delay: .2s; }
+@keyframes asmA { from { transform: translate3d(0, -26%, -260px) rotateX(-70deg) rotateZ(14deg); } }
+@keyframes asmC { 0% { opacity: 0; transform: translate3d(34%, 62%, -420px) rotateY(-110deg) rotateX(40deg) rotateZ(18deg); } 18% { opacity: 1; } }
+
+/* ==========================================================================
+   Phones and upright tablets (Motion.jsx adds .mobile to <html>)
+   The same pieces, stacked: logo, phone, then the two words on two lines
+   behind a closer crop of the skyline.
+   ========================================================================== */
+.mobile .amb { left: auto; right: -30vw; top: 72%; width: 120vw; transform: translateY(-50%); opacity: .3; }
+.mobile .city { width: 224.86vw; }
+.mobile .hl { --un: calc(var(--u) * 86 / 1050); }
+.mobile .hw-box { left: 50%; transform: translateX(-50%); }
+.mobile .hw-c { bottom: calc(46px + 22.5vw + var(--u) * 17.767); }
+.mobile .hw-s { bottom: calc(46px + 22.5vw - var(--u) * 5.733); }
+.mobile .kicker { left: 50%; width: 92vw; max-width: none; margin-left: -46vw; bottom: calc(100% + 2px); text-align: center; font-size: clamp(8.5px, 2.35vw, 12px); letter-spacing: .12em; line-height: 1.7; }
+.mobile .kicker i { margin: 0 .15em; }
+.mobile .viewport { position: relative; min-height: 100vh; }
+.mobile .stage { position: relative; left: auto; top: auto; width: auto; height: auto; transform: none !important; display: flex; flex-direction: column; align-items: center; padding: 20px 20px 80px; }
+.mobile .brand { position: static; }
+.mobile .scenebox { position: relative; left: auto; top: auto; transform: none; width: calc(700px * var(--s)); height: calc(700px * var(--s)); margin: 18px auto 0; }
+.mobile .scene { transform: scale(var(--s)); transform-origin: 0 0; }
+
+/* ---------- people who ask their device for less motion get the finished page straight away ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root { --d: 0s; }
+  .cover, .dust { display: none; }
+  .viewport { animation: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
