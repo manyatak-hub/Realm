@@ -34,13 +34,6 @@ export default function Headline() {
         const [ox, oy, ww, wh] = word.box;
         return (
           <div className={`hw-box hw-${word.key}`} key={word.key} style={{ '--ox': ox, '--oy': oy, '--ww': ww }}>
-            {/* the advertising line, taken from the Realm deck; it sits just above "Coming" */}
-            {word.key === 'c' && (
-              <p className="kicker">
-                <span>See clearly</span> <i>·</i> <span>Decide confidently</span> <i>·</i> <span>Act decisively</span>
-              </p>
-            )}
-
             {/* a soft warm glow behind the finished word */}
             <svg className="hglow" viewBox={`${ox} ${oy} ${ww} ${wh}`}>
               <text className="hw" x={word.x} y={BASELINE}>

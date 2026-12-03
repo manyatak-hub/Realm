@@ -9,9 +9,9 @@ const SKY_UNIT = 1.04 / 2400; // one "skyline unit" as a fraction of the window 
 
 // Timeline, in milliseconds from the moment the page starts playing. The opening screen itself is pure CSS
 // (see globals.css); it is held still until <html> gets the class "play".
-const HEADLINE_STARTS = 4450;
+const HEADLINE_STARTS = 3350;
 const HEADLINE_BUILD_TIME = 3450;
-const PHONE_LOOP_STARTS = 8150;
+const PHONE_LOOP_STARTS = 7050;
 
 export default function Motion() {
   useEffect(() => {
@@ -38,7 +38,7 @@ export default function Motion() {
         stage.style.transform = '';
         const u = Math.min(0.86 * w, 0.5 * h) / 86; // the words never grow taller than the screen can spare
         root.style.setProperty('--u', `${u.toFixed(3)}px`);
-        const room = (h - 46 - 0.225 * w - 42.2 * u - 186) / 660; // 186 = logo, the line above the headline, and breathing space
+        const room = (h - 46 - 0.225 * w - 42.2 * u - 140) / 660; // 140 = room for the logo and some breathing space
         stage.style.setProperty('--s', Math.max(0.3, Math.min(1, (w - 40) / 700, room)).toFixed(3));
         stage.style.setProperty('--k', 1);
         return;
