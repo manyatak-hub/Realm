@@ -34,10 +34,10 @@ const FEATURES = [
 ];
 
 const SLICES = [
-  { name: 'Residential', className: 's-a', offset: 0, colours: ['#2C4F8F', '#0E2244', '#27488A'], dot: '#14305E' },
-  { name: 'Commercial', className: 's-b', offset: -40, colours: ['#6C9BDD', '#2F5FA6', '#5E8FD0'], dot: '#3C6DB3' },
-  { name: 'Holiday homes', className: 's-c', offset: -70, colours: ['#B9D0EE', '#84A8DA', '#AFC8EA'], dot: '#8FB0DE' },
-  { name: 'Land', className: 's-d', offset: -88, colours: ['#E6EEF9', '#C9D9F0', '#DDE8F6'], dot: '#D3E0F3' },
+  { name: 'Residential', className: 's-a', offset: 0, colours: ['#D653F5', '#A21CC9', '#C93DEA'], dot: '#BE2FE3' },
+  { name: 'Commercial', className: 's-b', offset: -40, colours: ['#A65BFA', '#7A1FE0', '#9A47F3'], dot: '#8B2FF0' },
+  { name: 'Holiday homes', className: 's-c', offset: -70, colours: ['#E6F0FF', '#BFD6F8', '#DAE8FF'], dot: '#CFE1FB' },
+  { name: 'Land', className: 's-d', offset: -88, colours: ['#FFC78E', '#F59A4A', '#FFB877'], dot: '#FBAA60' },
 ];
 
 export default function PhoneScene() {
