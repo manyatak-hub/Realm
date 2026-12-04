@@ -33,11 +33,12 @@ const FEATURES = [
   { label: 'Ask ReO anything', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.200 6.800L21 11l-6.800 2.200L12 20l-2.200-6.800L3 11l6.800-2.200z" /></svg> },
 ];
 
+// Realm brand palette: Realm Copper, Rose Gold, Champagne and Deep Copper.
 const SLICES = [
-  { name: 'Residential', className: 's-a', offset: 0, colours: ['#D653F5', '#A21CC9', '#C93DEA'], dot: '#BE2FE3' },
-  { name: 'Commercial', className: 's-b', offset: -40, colours: ['#A65BFA', '#7A1FE0', '#9A47F3'], dot: '#8B2FF0' },
-  { name: 'Holiday homes', className: 's-c', offset: -70, colours: ['#E6F0FF', '#BFD6F8', '#DAE8FF'], dot: '#CFE1FB' },
-  { name: 'Land', className: 's-d', offset: -88, colours: ['#FFC78E', '#F59A4A', '#FFB877'], dot: '#FBAA60' },
+  { name: 'Residential', className: 's-a', offset: 0, colours: ['#D69C78', '#C58968', '#B37656'], dot: '#C58968' },
+  { name: 'Commercial', className: 's-b', offset: -40, colours: ['#EBBE9E', '#E1AB88', '#D69B76'], dot: '#E1AB88' },
+  { name: 'Holiday homes', className: 's-c', offset: -70, colours: ['#FAE5D8', '#F3D4C2', '#EAC4AE'], dot: '#F3D4C2' },
+  { name: 'Land', className: 's-d', offset: -88, colours: ['#AA7252', '#9A6447', '#86553B'], dot: '#9A6447' },
 ];
 
 export default function PhoneScene() {
