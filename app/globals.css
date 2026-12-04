@@ -318,8 +318,9 @@ html:not(.play) *, html:not(.play) *::before, html:not(.play) *::after { animati
 .ck button { flex: 1; height: 42px; padding: 0 18px; border-radius: 999px; font: 700 13.5px/1 var(--font); letter-spacing: -.005em; cursor: pointer; transition: background-color .2s ease-out, border-color .2s ease-out, transform .2s var(--out); }
 .ck button:active { transform: scale(.97); }
 .ck button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ck-yes { background: var(--ink); border: 1px solid var(--ink); color: #FFFFFF; }
-.ck-yes:hover { background: #000000; border-color: #000000; }
+/* Accept: flat Realm Copper, the colour of the phone's header panel */
+.ck-yes { background: #C58968; border: 1px solid #C58968; color: #1E1C1A; }
+.ck-yes:hover { background: #B87B5A; border-color: #B87B5A; }
 .ck-no { background: #FFFFFF; border: 1px solid var(--ink); color: var(--ink); }
 .ck-no:hover { background: rgba(30,28,26,.06); }
 @media (max-width: 700px) {
