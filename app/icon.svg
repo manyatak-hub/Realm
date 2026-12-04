@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The Realm mark, centred in a square so browsers can use it as the tab icon. -->
+  <g transform="translate(16 57) scale(1.132)" fill="#C48867">
+    <path d="M0 211 A212 212 0 0 1 424 211 L359 211 A147 147 0 0 0 65 211 Z"/>
+    <path d="M81 352 L186.5 104 L237.5 104 L343 352 L272 352 L212 204 L152 352 Z"/>
+  </g>
+</svg>
