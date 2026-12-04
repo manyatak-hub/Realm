@@ -99,7 +99,7 @@ body {
 
 /* ---------- headline: "Coming Soon" behind the skyline ----------
    Positions are in skyline units: the photo is 2400 units wide and covers 104% of the window. */
-.hl { position: absolute; inset: 0; --un: calc(104vw / 2400); }
+.hl { position: absolute; inset: 0; --un: calc(104vw / 2400); translate: 0 var(--sink, 0px); }
 .hl-defs { position: absolute; }
 .hw-box {
   position: absolute;
@@ -138,7 +138,7 @@ body {
 /* ---------- skyline photo ---------- */
 .city {
   position: absolute; left: -2%; bottom: calc(46px - .17vw); width: 104%; height: auto;
-  translate: calc(var(--mx, 0) * -18px) 0; transition: translate .6s ease-out;
+  translate: calc(var(--mx, 0) * -18px) var(--sink, 0px); transition: translate .6s ease-out;
   animation: cityIn 1.6s var(--out) calc(var(--d) + .1s) backwards;
 }
 @keyframes cityIn { from { opacity: 0; transform: translateY(70px); } }
@@ -170,6 +170,8 @@ body {
 .halo { position: absolute; left: 20px; top: 19px; width: 660px; height: 660px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.78), rgba(255,255,255,0) 68%); animation: fade 1s ease-out calc(var(--d) + .3s) backwards; }
 .floor { position: absolute; left: 170px; top: 632px; width: 360px; height: 52px; border-radius: 50%; background: radial-gradient(ellipse, rgba(20,26,36,.3), rgba(20,26,36,0) 68%); z-index: 1; animation: fade .8s ease-out calc(var(--d) + .7s) backwards; }
 .lt, .lc { position: absolute; inset: 0; pointer-events: none; transition: transform .5s ease-out; }
+/* banner-shaped windows have no room for the floating cards (Motion.jsx decides) */
+.tight .lt, .tight .lc { visibility: hidden; }
 .lt { z-index: 3; transform: translate(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -12px)); }
 .lc { z-index: 4; transform: translate(calc(var(--mx, 0) * -28px), calc(var(--my, 0) * -20px)); }
 .links { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scaleY(var(--k, 1)); transition: opacity .5s ease-out .5s; animation: fade .6s ease-out calc(var(--d) + 1.7s) backwards; }
@@ -296,11 +298,11 @@ html:not(.play) *, html:not(.play) *::before, html:not(.play) *::after { animati
    behind a closer crop of the skyline.
    ========================================================================== */
 .mobile .amb { left: auto; right: -30vw; top: 72%; width: 120vw; transform: translateY(-50%); opacity: .3; }
-.mobile .city { width: 224.86vw; }
+.mobile .city { width: var(--cw, 224.86vw); }
 .mobile .hl { --un: calc(var(--u) * 86 / 1050); }
 .mobile .hw-box { left: 50%; transform: translateX(-50%); }
-.mobile .hw-c { bottom: calc(46px + 22.5vw + var(--u) * 17.767); }
-.mobile .hw-s { bottom: calc(46px + 22.5vw - var(--u) * 5.733); }
+.mobile .hw-c { bottom: calc(46px + var(--foot, 22.5vw) + var(--u) * 17.767); }
+.mobile .hw-s { bottom: calc(46px + var(--foot, 22.5vw) - var(--u) * 5.733); }
 .mobile .viewport { position: relative; min-height: 100vh; }
 .mobile .stage { position: relative; left: auto; top: auto; width: auto; height: auto; transform: none !important; display: flex; flex-direction: column; align-items: center; padding: 20px 20px 80px; }
 .mobile .brand { position: static; }

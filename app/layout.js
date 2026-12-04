@@ -18,9 +18,17 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <body>
         {children}
-        {/* Without JavaScript nothing can call "play", so let the page run and show the finished headline. */}
+        {/* Without JavaScript nothing can call "play" or fit the phone scene to the window, so: let the opening
+            animation run by itself, show the finished headline, and leave out the phone scene. */}
         <noscript>
-          <style>{`html *, html *::before, html *::after { animation-play-state: running !important; } .hl .hfull { visibility: visible !important; }`}</style>
+          <style>{`
+            html:not(.play) *, html:not(.play) *::before, html:not(.play) *::after { animation-play-state: running !important; }
+            .hl .hfull, .hl .hglow { visibility: visible !important; }
+            .hl .hglow { opacity: .6 !important; }
+            .scenebox { display: none !important; }
+            .stage { left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; transform: none !important; }
+            .brand { left: 3vw !important; top: 20px !important; }
+          `}</style>
         </noscript>
       </body>
     </html>
