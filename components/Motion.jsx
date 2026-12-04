@@ -36,10 +36,30 @@ export default function Motion() {
       if (h > w * 1.15 || (w < 760 && h > w * 0.95)) {
         root.classList.add('mobile');
         stage.style.transform = '';
-        const u = Math.min(0.86 * w, 0.5 * h) / 86; // the words never grow taller than the screen can spare
+        let u = Math.min(0.86 * w, 0.5 * h) / 86; // size of the words; never taller than the screen can spare
+        let scene = Math.min(1, (w - 40) / 700); // size of the phone scene
+        let skyline = 2.2486 * w; // width of the skyline photo (it is cropped to the screen)
+        // Height left once the bottom strip, the skyline's foot and the logo are accounted for.
+        const free = h - 186 - 0.10006 * skyline;
+        if (42.2 * u + 660 * scene > free) {
+          // Not enough height for both: shrink the phone first, down to 30%...
+          scene = Math.max(0.3, (free - 42.2 * u) / 660);
+          // ...and on very short screens shrink the phone, the words and the skyline together so nothing collides.
+          let squeeze = 1;
+          for (let pass = 0; pass < 4; pass += 1) {
+            const left = h - 186 - 0.10006 * Math.max(w, 2.2486 * w * squeeze);
+            squeeze = Math.max(0.2, Math.min(1, left / (42.2 * u + 660 * scene)));
+          }
+          u *= squeeze;
+          scene *= squeeze;
+          skyline = Math.max(w, skyline * squeeze);
+        }
+        root.style.setProperty('--cw', `${skyline.toFixed(1)}px`);
+        root.style.setProperty('--foot', `${(0.10006 * skyline).toFixed(1)}px`);
+        root.classList.remove('tight');
+        root.style.setProperty('--sink', '0px');
         root.style.setProperty('--u', `${u.toFixed(3)}px`);
-        const room = (h - 46 - 0.225 * w - 42.2 * u - 140) / 660; // 140 = room for the logo and some breathing space
-        stage.style.setProperty('--s', Math.max(0.3, Math.min(1, (w - 40) / 700, room)).toFixed(3));
+        stage.style.setProperty('--s', Math.max(0.1, scene).toFixed(3));
         stage.style.setProperty('--k', 1);
         return;
       }
@@ -48,23 +68,51 @@ export default function Motion() {
       root.classList.remove('mobile');
       const s = Math.min(w / 1440, (h - 46) / 900);
       const unit = SKY_UNIT * w;
-      let top = h / 2 - 23 - 450 * s;
-      const q = Math.max(0.8, Math.min(1.12, (GAP_BETWEEN_WORDS * w - 70) / (292 * s)));
+      const restTop = h / 2 - 23 - 450 * s;
+      const widest = Math.max(0.8, Math.min(1.12, (GAP_BETWEEN_WORDS * w - 70) / (292 * s)));
+      let q = widest; // size of the phone scene
+      let k = 1; // how far the floating cards are tucked up (1 = not at all)
+      let slide = 0;
+      let room = 0;
 
-      // On tall windows the scene slides down so the phone still stands between the words; the brand stays put.
-      const slide = Math.max(0, h - 46 - 464 * unit + 0.3 * 216 * unit - (top + (315 + 333 * q) * s));
-      top += slide;
+      // The words are sized by the window's width. On a very wide, very short window (a banner shape) they would
+      // reach up into the logo, so the words and the skyline sink together until the capitals clear it.
+      const sink = Math.max(0, restTop + 104 * s + 10 - (h - 46 - 464 * unit));
+      const capTop = h - 46 - 464 * unit + sink; // where the top of the capital letters sits on screen
+
+      // The phone's size, the cards' spread and the scene's position depend on each other, so settle them together.
+      for (let pass = 0; pass < 4; pass += 1) {
+        // On tall windows the scene slides down so the phone still stands between the words; the logo stays put.
+        slide = Math.max(0, capTop + 0.3 * 216 * unit - (restTop + (315 + 333 * q) * s));
+        const top = restTop + slide;
+        // Height, in stage units, between the top of the stage and the top of the capital letters.
+        room = (capTop - top) / s - 16;
+        const spare = (room - 315) / q;
+        // Each floating piece must end above the words: the lowest chip, then the lowest card on either side.
+        k = Math.min(1, (spare + 254) / 368, (spare + 216) / 306, (spare + 216) / 262);
+        k = Math.max(0.75, k); // any tighter and the cards would run into each other
+        // The top card must stay on screen, and if the cards cannot tuck up any further the scene shrinks instead.
+        const lowest = Math.max(368 * k + 61, 306 * k + 99, 262 * k + 99) - 315;
+        const fitsAbove = room > 315 ? (room - 315) / lowest : 0.6;
+        const fitsBelowTop = (307 + top / s) / (323 - 40 * k);
+        q = Math.max(0.6, Math.min(q, fitsAbove, fitsBelowTop));
+      }
+
+      // If even the tightest arrangement cannot keep the cards above the words, show the phone on its own.
+      const tight = room < 330;
+      if (tight) {
+        slide = 0;
+        q = Math.min(widest, (307 + restTop / s) / 265);
+      }
+      root.classList.toggle('tight', tight);
+      root.style.setProperty('--sink', `${sink.toFixed(1)}px`);
+
       stage.style.transform = `translate(-50%,-50%) translateY(${slide.toFixed(1)}px) scale(${s})`;
       stage.style.setProperty('--ty', `${(44 - slide / s).toFixed(1)}px`);
       stage.style.setProperty('--gx', `${((PHONE_CENTRE_OFFSET * w) / s).toFixed(1)}px`);
       stage.style.setProperty('--lx', `${((0.029 * w - (w - 1440 * s) / 2) / s).toFixed(1)}px`);
       stage.style.setProperty('--q', q.toFixed(3));
-
-      // On very wide, short windows the words reach higher: tuck the floating cards up so they never touch.
-      const roomRight = (h - 46 - 464 * unit - top) / s - 14;
-      const roomLeft = (h - 46 - 411 * unit - top) / s - 14;
-      const k = Math.min(1, roomRight / (315 + 50 * q), roomLeft / (315 + 116 * q));
-      stage.style.setProperty('--k', Math.max(0.7, k).toFixed(3));
+      stage.style.setProperty('--k', k.toFixed(3));
     }
     fit();
     window.addEventListener('resize', fit);
