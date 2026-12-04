@@ -4,6 +4,7 @@ import Brand from '../components/Brand';
 import PhoneScene from '../components/PhoneScene';
 import Ticker from '../components/Ticker';
 import Motion from '../components/Motion';
+import Consent from '../components/Consent';
 
 export default function Page() {
   return (
@@ -25,6 +26,9 @@ export default function Page() {
 
       {/* 3. Everything that needs JavaScript: fitting the window, the phone's loop, the headline build. */}
       <Motion />
+
+      {/* 4. Cookie notice. Google Analytics starts only for visitors who press Accept. */}
+      <Consent />
     </>
   );
 }

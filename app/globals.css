@@ -309,6 +309,39 @@ html:not(.play) *, html:not(.play) *::before, html:not(.play) *::after { animati
 .mobile .scenebox { position: relative; left: auto; top: auto; transform: none; width: calc(700px * var(--s)); height: calc(700px * var(--s)); margin: 18px auto 0; }
 .mobile .scene { transform: scale(var(--s)); transform-origin: 0 0; }
 
+/* ---------- cookie notice: a card that slides up in the bottom corner once the headline is built ---------- */
+.ck { position: fixed; left: 20px; bottom: 62px; z-index: 20; width: 352px; max-width: calc(100vw - 24px); padding: 20px 22px 22px; border-radius: 22px; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(20,26,36,.06), 0 28px 50px -24px rgba(42,22,56,.55); opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .45s ease-out, transform .6s var(--out), visibility 0s linear .6s; }
+.ck.on { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0s; }
+.ck-t b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.ck-t p { margin: 7px 0 0; font-size: 13px; line-height: 1.5; font-weight: 500; color: var(--muted); }
+.ck-b { display: flex; gap: 10px; margin-top: 16px; }
+.ck button { flex: 1; height: 42px; padding: 0 18px; border-radius: 999px; font: 700 13.5px/1 var(--font); letter-spacing: -.005em; cursor: pointer; transition: background-color .2s ease-out, border-color .2s ease-out, transform .2s var(--out); }
+.ck button:active { transform: scale(.97); }
+.ck button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ck-yes { background: var(--ink); border: 1px solid var(--ink); color: #FFFFFF; }
+.ck-yes:hover { background: #3B2050; border-color: #3B2050; }
+.ck-no { background: #FFFFFF; border: 1px solid var(--ink); color: var(--ink); }
+.ck-no:hover { background: rgba(42,22,56,.06); }
+@media (max-width: 700px) {
+  /* Phones: the same card, tighter, so it hides as little of the headline as it can. */
+  .ck { left: 10px; right: 10px; bottom: 54px; width: auto; max-width: none; padding: 13px 14px 14px; border-radius: 20px; }
+  .ck-t b { font-size: 13.5px; }
+  .ck-t p { margin-top: 3px; font-size: 12px; line-height: 1.4; }
+  .ck-t p span { display: none; }
+  .ck-b { gap: 8px; margin-top: 10px; }
+  .ck button { height: 36px; font-size: 13px; }
+}
+@media (max-height: 520px) and (min-width: 701px) {
+  /* Sideways phones and other very short windows: one slim row instead of a card. */
+  .ck { display: flex; align-items: center; gap: 18px; width: max-content; max-width: calc(100vw - 40px); padding: 9px 9px 9px 20px; border-radius: 999px; bottom: 56px; }
+  .ck-t { display: flex; align-items: baseline; gap: 10px; }
+  .ck-t b { flex: none; font-size: 13px; }
+  .ck-t p { margin: 0; font-size: 12.5px; }
+  .ck-t p span { display: none; }
+  .ck-b { flex: none; gap: 8px; margin-top: 0; }
+  .ck button { flex: none; height: 34px; }
+}
+
 /* ---------- people who ask their device for less motion get the finished page straight away ---------- */
 @media (prefers-reduced-motion: reduce) {
   :root { --d: 0s; }
